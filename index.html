@@ -321,6 +321,62 @@
             border: 1.5px solid rgba(0, 47, 108, 0.2);
         }
 
+        .grades-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .grades-table th,
+        .grades-table td {
+            border: 1.5px solid #cbd5e1;
+            padding: 12px 14px;
+            text-align: center;
+            font-size: 1.05rem;
+        }
+
+        .grades-table th.p1-col {
+            background: #1d4ed8;
+            color: #ffffff;
+            font-weight: 900;
+        }
+
+        .grades-table td.p1-col {
+            background: #eff6ff;
+            color: #1e3a8a;
+            font-weight: 800;
+        }
+
+        .grades-table th.p2-col {
+            background: #0d9488;
+            color: #ffffff;
+            font-weight: 900;
+        }
+
+        .grades-table td.p2-col {
+            background: #f0fdfa;
+            color: #115e59;
+            font-weight: 800;
+        }
+
+        .latest-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 900;
+            padding: 3px 12px;
+            border-radius: 999px;
+            margin-right: 7px;
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+            letter-spacing: 0.2px;
+        }
+
         .periods-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -357,16 +413,6 @@
             justify-content: center;
             gap: 6px;
             flex-wrap: wrap;
-        }
-
-        .latest-badge {
-            background: #f59e0b;
-            color: #ffffff;
-            font-size: 0.75rem;
-            font-weight: 900;
-            padding: 2px 8px;
-            border-radius: 999px;
-            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
         }
 
         .period-score {
@@ -439,7 +485,7 @@
             .info-row span, .info-row strong {
                 color: #000 !important;
             }
-            .grade-badge, .period-card.p1, .period-card.p2 {
+            .grade-badge, .period-card.p1, .period-card.p2, .grades-table, .grades-table th, .grades-table td {
                 border: 2px solid #000 !important;
                 background: #f1f5f9 !important;
                 color: #000 !important;
@@ -551,39 +597,39 @@
         const studentsData = {
             "1234567890": { name: "طالب تجريبي (معاينة)", mathScore: 18, timssScore: 7 },
             "2356386850": { name: "احمد محمد احمد محمد", mathScore: 3, timssScore: null, period2Score: null },
-            "1166904704": { name: "خالد حمد هادي اليامي", mathScore: 0, timssScore: null, period2Score: 10 },
-            "1163717729": { name: "ساري محمد احمد براثى", mathScore: 0, timssScore: null, period2Score: 5 },
+            "1166904704": { name: "خالد حمد هادي اليامي", mathScore: 6, timssScore: null, period2Score: 10 },
+            "1163717729": { name: "ساري محمد احمد براثى", mathScore: 8, timssScore: null, period2Score: 5 },
             "2369119637": { name: "قصى محمود احمد النعيزي", mathScore: 17, timssScore: null, period2Score: 10 },
-            "1164652347": { name: "كنان منصور ناعم الثقفي", mathScore: 0, timssScore: null, period2Score: 3 },
-            "1164499855": { name: "مشعل سلمان بن رافد الفارسي", mathScore: 0, timssScore: null, period2Score: 6 },
+            "1164652347": { name: "كنان منصور ناعم الثقفي", mathScore: 6, timssScore: null, period2Score: 3 },
+            "1164499855": { name: "مشعل سلمان بن رافد الفارسي", mathScore: 13, timssScore: null, period2Score: 6 },
             "1163957119": { name: "هادي حمد هادي اليامي", mathScore: 9, timssScore: null, period2Score: 9 },
-            "1165629914": { name: "يوسف عبدالله عبدالحفيظ خان", mathScore: 0, timssScore: null, period2Score: 7 },
+            "1165629914": { name: "يوسف عبدالله عبدالحفيظ خان", mathScore: 8, timssScore: null, period2Score: 7 },
             "9683759295": { name: "البراء محمد علي احمد", mathScore: 10, timssScore: null },
-            "2363878220": { name: "علي محمد جمعه", mathScore: 20, timssScore: null },
-            "1164647370": { name: "محمود عبده ابراهيم دراج", mathScore: 18, timssScore: null },
-            "2366958771": { name: "صهيب فراس حسن كرم", mathScore: 20, timssScore: null },
-            "1166072460": { name: "فيصل سامي عقيل العتيبي", mathScore: 19, timssScore: null },
-            "1165678366": { name: "محمد بندر عبدالرحمن عبده جياش", mathScore: 19, timssScore: null },
-            "1164001941": { name: "أوس احمد عبدالرحيم عبده", mathScore: 17, timssScore: null },
-            "1164693259": { name: "محمد علي ابوطالب هزازي", mathScore: 16, timssScore: null },
-            "1164766162": { name: "باسل محمد عاطي الحربي", mathScore: 16, timssScore: null },
-            "1163846411": { name: "عمر رحاب محي الدين النعماني", mathScore: 13, timssScore: null },
-            "1164884890": { name: "حاتم حسن بن علي عسيري", mathScore: 20, timssScore: null },
-            "1164470195": { name: "خالد علي احمد الهجيني", mathScore: 16, timssScore: null },
-            "2364051355": { name: "احمد صلاح صالح الهيج", mathScore: 19, timssScore: null },
-            "2363909397": { name: "اياد محمد يونس طوطح", mathScore: 14, timssScore: null },
-            "1166518967": { name: "زياد سامي محمد المالكي", mathScore: 11, timssScore: null },
-            "2120392378": { name: "عبدالله خالد عبدالله محمد", mathScore: 9, timssScore: null },
-            "1165134014": { name: "وسام أحمد مسفر العلياني", mathScore: 13, timssScore: null },
-            "1164113191": { name: "راشد محمد ابراهيم حكمي", mathScore: 4, timssScore: null },
-            "1164132803": { name: "فيصل علي وصل المحياوي", mathScore: 13, timssScore: null },
-            "1165767672": { name: "فارس ماجد علي خليل", mathScore: 10, timssScore: null },
-            "54677": { name: "علي عبدالله محمد عيسى", mathScore: 9, timssScore: null },
-            "1166159770": { name: "عمر احمد محمد السالمي", mathScore: 6, timssScore: null },
-            "1166559342": { name: "يزن هتان عبدالواحد الرابغي", mathScore: 10, timssScore: null },
-            "1165634203": { name: "محمد منير صالح الثبيتي", mathScore: 8, timssScore: null },
+            "2363878220": { name: "علي محمد جمعه", mathScore: 20, timssScore: null, period2Score: 16 },
+            "1164647370": { name: "محمود عبده ابراهيم دراج", mathScore: 18, timssScore: null, period2Score: 15 },
+            "2366958771": { name: "صهيب فراس حسن كرم", mathScore: 20, timssScore: null, period2Score: 17 },
+            "1166072460": { name: "فيصل سامي عقيل العتيبي", mathScore: 19, timssScore: null, period2Score: 17 },
+            "1165678366": { name: "محمد بندر عبدالرحمن عبده جياش", mathScore: 19, timssScore: null, period2Score: 13 },
+            "1164001941": { name: "أوس احمد عبدالرحيم عبده", mathScore: 17, timssScore: null, period2Score: 11 },
+            "1164693259": { name: "محمد علي ابوطالب هزازي", mathScore: 16, timssScore: null, period2Score: 15 },
+            "1164766162": { name: "باسل محمد عاطي الحربي", mathScore: 16, timssScore: null, period2Score: 20 },
+            "1163846411": { name: "عمر رحاب محي الدين النعماني", mathScore: 13, timssScore: null, period2Score: 18 },
+            "1164884890": { name: "حاتم حسن بن علي عسيري", mathScore: 20, timssScore: null, period2Score: 17 },
+            "1164470195": { name: "خالد علي احمد الهجيني", mathScore: 16, timssScore: null, period2Score: 13 },
+            "2364051355": { name: "احمد صلاح صالح الهيج", mathScore: 19, timssScore: null, period2Score: 15 },
+            "2363909397": { name: "اياد محمد يونس طوطح", mathScore: 14, timssScore: null, period2Score: 13 },
+            "1166518967": { name: "زياد سامي محمد المالكي", mathScore: 11, timssScore: null, period2Score: 15 },
+            "2120392378": { name: "عبدالله خالد عبدالله محمد", mathScore: 9, timssScore: null, period2Score: 8 },
+            "1165134014": { name: "وسام أحمد مسفر العلياني", mathScore: 13, timssScore: null, period2Score: 10 },
+            "1164113191": { name: "راشد محمد ابراهيم حكمي", mathScore: 4, timssScore: null, period2Score: 7 },
+            "1164132803": { name: "فيصل علي وصل المحياوي", mathScore: 13, timssScore: null, period2Score: null },
+            "1165767672": { name: "فارس ماجد علي خليل", mathScore: 10, timssScore: null, period2Score: 7 },
+            "54677": { name: "علي عبدالله محمد عيسى", mathScore: 9, timssScore: null, period2Score: 13 },
+            "1166159770": { name: "عمر احمد محمد السالمي", mathScore: 6, timssScore: null, period2Score: 6 },
+            "1166559342": { name: "يزن هتان عبدالواحد الرابغي", mathScore: 10, timssScore: null, period2Score: null },
+            "1165634203": { name: "محمد منير صالح الثبيتي", mathScore: 8, timssScore: null, period2Score: 6 },
             "2342791502": { name: "سعد صالح باقادر", mathScore: 19, timssScore: null, period2Score: 15 },
-            "1167034295": { name: "عمر عبدالله عويضة الشيخ", mathScore: 7, timssScore: null },
+            "1167034295": { name: "عمر عبدالله عويضة الشيخ", mathScore: 7, timssScore: null, period2Score: null },
             "2365349964": { name: "فراس علي الغامدي", mathScore: null, timssScore: null },
             "1164575357": { name: "عمر ايمن بالخيور", mathScore: 16, timssScore: null, period2Score: 20 },
             "2383821101": { name: "مرسال باسم برعى", mathScore: 20, timssScore: null, period2Score: 18 },
@@ -606,34 +652,42 @@
             "2372250742": { name: "عبدالله مصطفى محمد", mathScore: 4, timssScore: null, period2Score: 6 },
             "2359395429": { name: "سليم سعيد محمد", mathScore: 5, timssScore: null, period2Score: 11 },
             "1162002834": { name: "عبدالله بدر الرشيدي", mathScore: "10", timssScore: null, period2Score: 8 },
-            "2368995938": { name: "عمر عبدالله عبده السعودي", mathScore: 20, timssScore: null },
-            "1165300219": { name: "حمزة ريان يوسف الخوتاني", mathScore: 16, timssScore: null },
-            "1168397170": { name: "نايف حسين نايف العقبي", mathScore: 17, timssScore: null },
-            "1165280411": { name: "صالح رايد امين كردي", mathScore: 15, timssScore: null },
-            "1164530014": { name: "مؤيد رياض سعيد الغامدي", mathScore: 14, timssScore: null },
-            "1161736473": { name: "محمد جاسم محمد المولد", mathScore: 15, timssScore: null },
-            "2368345258": { name: "امير طارق ابراهيم النجار", mathScore: 17, timssScore: null },
-            "1163844663": { name: "سيف رعد حمود الطويرقي", mathScore: 17, timssScore: null },
-            "1165639384": { name: "وسام حسن محمد عبيري", mathScore: 16, timssScore: null },
-            "1159662863": { name: "عبدالمحسن فهد سيف السريحي", mathScore: 10, timssScore: null },
-            "2363719358": { name: "علي عبدالرحمن سعيفتان", mathScore: 15, timssScore: null },
-            "1165509496": { name: "عبدالعزيز بندر الحربي", mathScore: 12, timssScore: null },
-            "1165288687": { name: "مشاري سامي الجهني", mathScore: 11, timssScore: null },
-            "1164370452": { name: "ريان المالكي", mathScore: 14, timssScore: null },
-            "1163784802": { name: "مشاري محمد ال عبود", mathScore: 9, timssScore: null },
-            "2363148129": { name: "نواف حامد مثنى", mathScore: 13, timssScore: null },
-            "2361616085": { name: "نواف فيصل بابصيل", mathScore: 8, timssScore: null },
-            "1165492008": { name: "زياد مطرب الشمري", mathScore: 7, timssScore: null },
-            "1165270768": { name: "بدر سلطان العنزي", mathScore: 7, timssScore: null },
-            "1164234492": { name: "ريان علي المباركي", mathScore: 5, timssScore: null },
-            "1165897610": { name: "عبدالرحمن سعيد الفايدي", mathScore: 4, timssScore: null },
-            "1164543330": { name: "عمر خليل السيد", mathScore: 5, timssScore: null },
-            "1162945776": { name: "جواد محمد القرني", mathScore: 4, timssScore: null },
-            "1164505701": { name: "مشاري عايد المطيري", mathScore: 5, timssScore: null },
-            "1165192822": { name: "عمر علاء الفارسي", mathScore: "غائب", timssScore: null },
-            "period2_24": { name: "عبدالهادي اسماعيل محمد", period2Score: 15 },
-            "period2_27": { name: "معتز عربي قانوني", period2Score: 7 },
-            "period2_33": { name: "هتان شادى مروان حمدان الشاعر", period2Score: null }
+            "2368995938": { name: "عمر عبدالله عبده السعودي", mathScore: 20, timssScore: null, period2Score: 19 },
+            "1165300219": { name: "حمزة ريان يوسف الخوتاني", mathScore: 16, timssScore: null, period2Score: 12 },
+            "1168397170": { name: "نايف حسين نايف العقبي", mathScore: 17, timssScore: null, period2Score: 13.5 },
+            "1165280411": { name: "صالح رايد امين كردي", mathScore: 15, timssScore: null, period2Score: 14 },
+            "1164530014": { name: "مؤيد رياض سعيد الغامدي", mathScore: 14, timssScore: null, period2Score: 14 },
+            "1161736473": { name: "محمد جاسم محمد المولد", mathScore: 15, timssScore: null, period2Score: 6.5 },
+            "2368345258": { name: "امير طارق ابراهيم النجار", mathScore: 17, timssScore: null, period2Score: 10 },
+            "1163844663": { name: "سيف رعد حمود الطويرقي", mathScore: 17, timssScore: null, period2Score: 12 },
+            "1165639384": { name: "وسام حسن محمد عبيري", mathScore: 16, timssScore: null, period2Score: 12 },
+            "1159662863": { name: "عبدالمحسن فهد سيف السريحي", mathScore: 10, timssScore: null, period2Score: 9 },
+            "2363719358": { name: "علي عبدالرحمن سعيفتان", mathScore: 15, timssScore: null, period2Score: null },
+            "1165509496": { name: "عبدالعزيز بندر الحربي", mathScore: 12, timssScore: null, period2Score: 8 },
+            "1165288687": { name: "مشاري سامي الجهني", mathScore: 11, timssScore: null, period2Score: 10 },
+            "1164370452": { name: "ريان المالكي", mathScore: 14, timssScore: null, period2Score: 8 },
+            "1163784802": { name: "مشاري محمد ال عبود", mathScore: 9, timssScore: null, period2Score: 6 },
+            "2363148129": { name: "نواف حامد مثنى", mathScore: 13, timssScore: null, period2Score: 8 },
+            "2361616085": { name: "نواف فيصل بابصيل", mathScore: 8, timssScore: null, period2Score: 10 },
+            "1165492008": { name: "زياد مطرب الشمري", mathScore: 7, timssScore: null, period2Score: 7 },
+            "1165270768": { name: "بدر سلطان العنزي", mathScore: 7, timssScore: null, period2Score: 7 },
+            "1164234492": { name: "ريان علي المباركي", mathScore: 5, timssScore: null, period2Score: 6 },
+            "1165897610": { name: "عبدالرحمن سعيد الفايدي", mathScore: 4, timssScore: null, period2Score: 7 },
+            "1164543330": { name: "عمر خليل السيد", mathScore: 5, timssScore: null, period2Score: 7 },
+            "1162945776": { name: "جواد محمد القرني", mathScore: 4, timssScore: null, period2Score: null },
+            "1164505701": { name: "مشاري عايد المطيري", mathScore: 5, timssScore: null, period2Score: 8 },
+            "1165192822": { name: "عمر علاء الفارسي", mathScore: "غائب", timssScore: null, period2Score: 3 },
+            "2357976907": { name: "عبدالهادي اسماعيل محمد", period2Score: 15 },
+            "2648961536": { name: "معتز عربي قانوني", period2Score: 7 },
+            "period2_33": { name: "هتان شادى مروان حمدان الشاعر", period2Score: null },
+            "2357342662": { name: "عبدالله سليمان الحجوري", period2Score: 18 },
+            "4136719780": { name: "أحمد عدنان أحمد حمود", period2Score: 17 },
+            "4154700274": { name: "سامي عمر سامي", period2Score: 17 },
+            "1166183143": { name: "سيف محمد عباس سليمان", period2Score: 10 },
+            "period2_th5_2": { name: "أنس امين الذيفاني", period2Score: 16 },
+            "period2_th5_14": { name: "البراء محمد الجباري", period2Score: 5 },
+            "period2_th5_28": { name: "فيصل شريف عطية", period2Score: 5 },
+            "1167447638": { name: "فيصل شريف محمد عطيه", mathScore: null, timssScore: null, period2Score: 5 }
         };
 
         function playSound(type) {
@@ -708,6 +762,35 @@
             return `${toArabicNumerals(val)} من ${maxArabic}`;
         }
 
+        function formatTableScore(val) {
+            if (isUnrecorded(val)) {
+                return `لم ترصد الدرجة`;
+            }
+            if (val === "غائب") {
+                return `غائب`;
+            }
+            return `${toArabicNumerals(val)} من ٢٠`;
+        }
+
+        function renderGradesTable(p1, p2) {
+            return `
+                <table class="grades-table">
+                    <thead>
+                        <tr>
+                            <th class="p1-col">الفترة الأولى من ٢٠</th>
+                            <th class="p2-col">الفترة الثانية من ٢٠ <span class="latest-badge">حديثة</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="p1-col">${formatTableScore(p1)}</td>
+                            <td class="p2-col">${formatTableScore(p2)}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            `;
+        }
+
         function checkGrade() {
             let rawInput = document.getElementById('nationalId').value.trim();
             const idInput = toEnglishNumerals(rawInput);
@@ -775,20 +858,7 @@
                                 <strong>الرياضيات</strong>
                             </div>
 
-                            <div class="periods-grid">
-                                <div class="period-card p1">
-                                    <div class="period-title">اختبار الفترة الأولى</div>
-                                    <div class="period-score">${formatPeriodScore(p1, 20)}</div>
-                                </div>
-                                <div class="period-card p2">
-                                    <div class="period-title">الفترة الثانية <span class="latest-badge">حديثة</span></div>
-                                    <div class="period-score">${formatPeriodScore(p2, 20)}</div>
-                                </div>
-                            </div>
-
-                            <div class="grade-badge" style="color: #7f1d1d; background: #fee2e2; border-color: #fca5a5;">
-                                حالة الطالب: غائب عن الاختبار (${activeLabel})
-                            </div>
+                            ${renderGradesTable(p1, p2)}
 
                             <div class="feedback-box">
                                 <strong>عذراً يا بطل! ⚠️</strong><br>
@@ -831,20 +901,7 @@
                             <strong>الرياضيات</strong>
                         </div>
 
-                        <div class="periods-grid">
-                            <div class="period-card p1">
-                                <div class="period-title">اختبار الفترة الأولى</div>
-                                <div class="period-score">${formatPeriodScore(p1, 20)}</div>
-                            </div>
-                            <div class="period-card p2">
-                                <div class="period-title">الفترة الثانية <span class="latest-badge">حديثة</span></div>
-                                <div class="period-score">${formatPeriodScore(p2, 20)}</div>
-                            </div>
-                        </div>
-
-                        <div class="grade-badge">
-                            الدرجة المعتمدة (${activeLabel}): ${toArabicNumerals(numericScore)} من ٢٠
-                        </div>
+                        ${renderGradesTable(p1, p2)}
 
                         <div class="feedback-box">
                             <strong>${feedbackTitle}</strong><br>
