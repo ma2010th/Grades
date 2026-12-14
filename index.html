@@ -6,7 +6,7 @@
     <title>صفحة النتائج - متوسطة عدي بن حاتم</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
-        * {
+- {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -321,6 +321,59 @@
             border: 1.5px solid rgba(0, 47, 108, 0.2);
         }
 
+        .periods-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .period-card {
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+            position: relative;
+        }
+
+        .period-card.p1 {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            color: #334155;
+        }
+
+        .period-card.p2 {
+            background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+            border: 2.5px solid #0d9488;
+            color: #002f6c;
+            box-shadow: 0 6px 16px rgba(13, 148, 136, 0.14);
+        }
+
+        .period-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .latest-badge {
+            background: #f59e0b;
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+        }
+
+        .period-score {
+            font-size: 1.25rem;
+            font-weight: 900;
+        }
+
         .feedback-box {
             margin-top: 15px;
             padding: 12px;
@@ -386,10 +439,17 @@
             .info-row span, .info-row strong {
                 color: #000 !important;
             }
-            .grade-badge {
+            .grade-badge, .period-card.p1, .period-card.p2 {
                 border: 2px solid #000 !important;
                 background: #f1f5f9 !important;
                 color: #000 !important;
+                box-shadow: none !important;
+            }
+            .latest-badge {
+                border: 1px solid #000 !important;
+                background: #e2e8f0 !important;
+                color: #000 !important;
+                box-shadow: none !important;
             }
         }
 
@@ -400,8 +460,9 @@
             h2 {
                 font-size: 1.6rem;
             }
-            .exam-selector, .actions-group {
+            .exam-selector, .actions-group, .periods-grid {
                 flex-direction: column;
+                grid-template-columns: 1fr;
                 gap: 10px;
             }
         }
@@ -489,14 +550,14 @@
 
         const studentsData = {
             "1234567890": { name: "طالب تجريبي (معاينة)", mathScore: 18, timssScore: 7 },
-            "2356386850": { name: "احمد محمد احمد محمد", mathScore: 3, timssScore: null },
-            "1166904704": { name: "خالد حمد هادي اليامي", mathScore: 6, timssScore: null },
-            "1163717729": { name: "ساري محمد احمد براثى", mathScore: 8, timssScore: null },
-            "2369119637": { name: "قصى محمود احمد النعيزي", mathScore: 17, timssScore: null },
-            "1164652347": { name: "كنان منصور ناعم الثقفي", mathScore: 6, timssScore: null },
-            "1164499855": { name: "مشعل سلمان بن رافد الفارسي", mathScore: 13, timssScore: null },
-            "1163957119": { name: "هادي حمد هادي اليامي", mathScore: 9, timssScore: null },
-            "1165629914": { name: "يوسف عبدالله عبدالحفيظ خان", mathScore: 8, timssScore: null },
+            "2356386850": { name: "احمد محمد احمد محمد", mathScore: 3, timssScore: null, period2Score: null },
+            "1166904704": { name: "خالد حمد هادي اليامي", mathScore: 0, timssScore: null, period2Score: 10 },
+            "1163717729": { name: "ساري محمد احمد براثى", mathScore: 0, timssScore: null, period2Score: 5 },
+            "2369119637": { name: "قصى محمود احمد النعيزي", mathScore: 17, timssScore: null, period2Score: 10 },
+            "1164652347": { name: "كنان منصور ناعم الثقفي", mathScore: 0, timssScore: null, period2Score: 3 },
+            "1164499855": { name: "مشعل سلمان بن رافد الفارسي", mathScore: 0, timssScore: null, period2Score: 6 },
+            "1163957119": { name: "هادي حمد هادي اليامي", mathScore: 9, timssScore: null, period2Score: 9 },
+            "1165629914": { name: "يوسف عبدالله عبدالحفيظ خان", mathScore: 0, timssScore: null, period2Score: 7 },
             "9683759295": { name: "البراء محمد علي احمد", mathScore: 10, timssScore: null },
             "2363878220": { name: "علي محمد جمعه", mathScore: 20, timssScore: null },
             "1164647370": { name: "محمود عبده ابراهيم دراج", mathScore: 18, timssScore: null },
@@ -521,30 +582,30 @@
             "1166159770": { name: "عمر احمد محمد السالمي", mathScore: 6, timssScore: null },
             "1166559342": { name: "يزن هتان عبدالواحد الرابغي", mathScore: 10, timssScore: null },
             "1165634203": { name: "محمد منير صالح الثبيتي", mathScore: 8, timssScore: null },
-            "2342791502": { name: "سعد صالح باقادر", mathScore: 19, timssScore: null },
+            "2342791502": { name: "سعد صالح باقادر", mathScore: 19, timssScore: null, period2Score: 15 },
             "1167034295": { name: "عمر عبدالله عويضة الشيخ", mathScore: 7, timssScore: null },
-            "2365349964": { name: "فراس علي الغامدي", mathScore: 0, timssScore: null },
-            "1164575357": { name: "عمر ايمن بالخيور", mathScore: 16, timssScore: null },
-            "2383821101": { name: "مرسال باسم برعى", mathScore: 20, timssScore: null },
-            "1164133462": { name: "عماد بن مرعى العمري", mathScore: 18, timssScore: null },
-            "1162236325": { name: "الوليد خالد الغامدي", mathScore: 14, timssScore: null },
-            "2369429960": { name: "سالم يسلم باخيضر", mathScore: 17, timssScore: null },
-            "2370723278": { name: "يوسف معمر على ادريس", mathScore: 18, timssScore: null },
-            "1163705435": { name: "مشاري احمد الغامدي", mathScore: 11, timssScore: null },
-            "1165861806": { name: "سلطان عبدالعزيز الحربي", mathScore: 13, timssScore: null },
-            "1172370080": { name: "عبدالله سعد القرني", mathScore: 15, timssScore: null },
-            "1163368523": { name: "عبدالله مسبل العمري", mathScore: 11, timssScore: null },
-            "1168127890": { name: "محمد عبدالرحيم العمري", mathScore: 13, timssScore: null },
-            "1162007825": { name: "محمد عبدالله الغامدي", mathScore: 12, timssScore: null },
-            "1163293408": { name: "زايد سعد المالكي", mathScore: 7, timssScore: null },
-            "1161478860": { name: "مراد فوزي الحارثي", mathScore: 8, timssScore: null },
-            "1161364300": { name: "يوسف مديح اليهيبي", mathScore: 8, timssScore: null },
-            "2342642200": { name: "مصطفى طيفور محمد", mathScore: 8, timssScore: null },
-            "1162877284": { name: "عبدالله مازن باحسن", mathScore: 7, timssScore: null },
-            "1427307713": { name: "العزيز عادل البيبي", mathScore: 5, timssScore: null },
-            "2372250742": { name: "عبدالله مصطفى محمد", mathScore: 4, timssScore: null },
-            "2359395429": { name: "سليم سعيد محمد", mathScore: 5, timssScore: null },
-            "1162002834": { name: "عبدالله بدر الرشيدي", mathScore: "10", timssScore: null },
+            "2365349964": { name: "فراس علي الغامدي", mathScore: null, timssScore: null },
+            "1164575357": { name: "عمر ايمن بالخيور", mathScore: 16, timssScore: null, period2Score: 20 },
+            "2383821101": { name: "مرسال باسم برعى", mathScore: 20, timssScore: null, period2Score: 18 },
+            "1164133462": { name: "عماد بن مرعى العمري", mathScore: 18, timssScore: null, period2Score: 16 },
+            "1162236325": { name: "الوليد خالد الغامدي", mathScore: 14, timssScore: null, period2Score: 13 },
+            "2369429960": { name: "سالم يسلم باخيضر", mathScore: 17, timssScore: null, period2Score: 17 },
+            "2370723278": { name: "يوسف معمر على ادريس", mathScore: 18, timssScore: null, period2Score: 19 },
+            "1163705435": { name: "مشاري احمد الغامدي", mathScore: 11, timssScore: null, period2Score: 6 },
+            "1165861806": { name: "سلطان عبدالعزيز الحربي", mathScore: 13, timssScore: null, period2Score: 13 },
+            "1172370080": { name: "عبدالله سعد القرني", mathScore: 15, timssScore: null, period2Score: 15 },
+            "1163368523": { name: "عبدالله مسبل العمري", mathScore: 11, timssScore: null, period2Score: 5 },
+            "1168127890": { name: "محمد عبدالرحيم العمري", mathScore: 13, timssScore: null, period2Score: null },
+            "1162007825": { name: "محمد عبدالله الغامدي", mathScore: 12, timssScore: null, period2Score: 10 },
+            "1163293408": { name: "زايد سعد المالكي", mathScore: 7, timssScore: null, period2Score: 15 },
+            "1161478860": { name: "مراد فوزي الحارثي", mathScore: 8, timssScore: null, period2Score: 4 },
+            "1161364300": { name: "يوسف مديح اليهيبي", mathScore: 8, timssScore: null, period2Score: 3 },
+            "2342642200": { name: "مصطفى طيفور محمد", mathScore: 8, timssScore: null, period2Score: 7 },
+            "1162877284": { name: "عبدالله مازن باحسن", mathScore: 7, timssScore: null, period2Score: 3 },
+            "1427307713": { name: "العزيز عادل البيبي", mathScore: 5, timssScore: null, period2Score: null },
+            "2372250742": { name: "عبدالله مصطفى محمد", mathScore: 4, timssScore: null, period2Score: 6 },
+            "2359395429": { name: "سليم سعيد محمد", mathScore: 5, timssScore: null, period2Score: 11 },
+            "1162002834": { name: "عبدالله بدر الرشيدي", mathScore: "10", timssScore: null, period2Score: 8 },
             "2368995938": { name: "عمر عبدالله عبده السعودي", mathScore: 20, timssScore: null },
             "1165300219": { name: "حمزة ريان يوسف الخوتاني", mathScore: 16, timssScore: null },
             "1168397170": { name: "نايف حسين نايف العقبي", mathScore: 17, timssScore: null },
@@ -569,7 +630,10 @@
             "1164543330": { name: "عمر خليل السيد", mathScore: 5, timssScore: null },
             "1162945776": { name: "جواد محمد القرني", mathScore: 4, timssScore: null },
             "1164505701": { name: "مشاري عايد المطيري", mathScore: 5, timssScore: null },
-            "1165192822": { name: "عمر علاء الفارسي", mathScore: "غائب", timssScore: null }
+            "1165192822": { name: "عمر علاء الفارسي", mathScore: "غائب", timssScore: null },
+            "period2_24": { name: "عبدالهادي اسماعيل محمد", period2Score: 15 },
+            "period2_27": { name: "معتز عربي قانوني", period2Score: 7 },
+            "period2_33": { name: "هتان شادى مروان حمدان الشاعر", period2Score: null }
         };
 
         function playSound(type) {
@@ -629,6 +693,21 @@
             }
         }
 
+        function isUnrecorded(val) {
+            return val === null || val === undefined || Number(val) === 0;
+        }
+
+        function formatPeriodScore(val, maxScore) {
+            if (isUnrecorded(val)) {
+                return `لم ترصد الدرجة`;
+            }
+            if (val === "غائب") {
+                return `غائب`;
+            }
+            const maxArabic = maxScore === 20 ? '٢٠' : '١٠';
+            return `${toArabicNumerals(val)} من ${maxArabic}`;
+        }
+
         function checkGrade() {
             let rawInput = document.getElementById('nationalId').value.trim();
             const idInput = toEnglishNumerals(rawInput);
@@ -645,19 +724,139 @@
 
             if (studentsData[idInput]) {
                 const student = studentsData[idInput];
-                let score = null;
-                let examName = "";
-                let maxScore = 20;
 
                 if (currentExam === 'math') {
-                    score = student.mathScore;
-                    examName = "اختبار الفترة الأولى";
-                    maxScore = 20;
-                } else {
-                    score = student.timssScore;
-                    examName = "اختبارات تيمز الدولية (TIMSS)";
-                    maxScore = 10;
+                    const p1 = student.mathScore;
+                    const p2 = student.period2Score;
+                    const hasP1 = !isUnrecorded(p1);
+                    const hasP2 = !isUnrecorded(p2);
+
+                    if (!hasP1 && !hasP2) {
+                        resultBox.style.display = "block";
+                        resultBox.className = "result-box pending";
+                        printBtn.style.display = "none";
+                        resultBox.innerHTML = `
+                            <h3>تفاصيل النتيجة</h3>
+                            <div class="info-row">
+                                <span>اسم الطالب:</span>
+                                <strong>${student.name}</strong>
+                            </div>
+                            <div class="info-row">
+                                <span>المادة الدراسية:</span>
+                                <strong>الرياضيات</strong>
+                            </div>
+                            <div class="info-row">
+                                <span>نوع الاختبار:</span>
+                                <strong>اختبار الفترة الأولى والثانية</strong>
+                            </div>
+
+                            <div class="grade-badge">
+                                لم ترصد الدرجة
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    const activeScore = hasP2 ? p2 : p1;
+                    const activeLabel = hasP2 ? "الفترة الثانية (الحديثة)" : "اختبار الفترة الأولى";
+
+                    if (activeScore === "غائب") {
+                        resultBox.style.display = "block";
+                        resultBox.className = "result-box error";
+                        printBtn.style.display = "flex";
+                        resultBox.innerHTML = `
+                            <h3>تفاصيل النتيجة</h3>
+                            <div class="info-row">
+                                <span>اسم الطالب:</span>
+                                <strong>${student.name}</strong>
+                            </div>
+                            <div class="info-row">
+                                <span>المادة الدراسية:</span>
+                                <strong>الرياضيات</strong>
+                            </div>
+
+                            <div class="periods-grid">
+                                <div class="period-card p1">
+                                    <div class="period-title">اختبار الفترة الأولى</div>
+                                    <div class="period-score">${formatPeriodScore(p1, 20)}</div>
+                                </div>
+                                <div class="period-card p2">
+                                    <div class="period-title">الفترة الثانية <span class="latest-badge">حديثة</span></div>
+                                    <div class="period-score">${formatPeriodScore(p2, 20)}</div>
+                                </div>
+                            </div>
+
+                            <div class="grade-badge" style="color: #7f1d1d; background: #fee2e2; border-color: #fca5a5;">
+                                حالة الطالب: غائب عن الاختبار (${activeLabel})
+                            </div>
+
+                            <div class="feedback-box">
+                                <strong>عذراً يا بطل! ⚠️</strong><br>
+                                لم تقم بحضور هذا الاختبار. ننتظر تعويض ذلك في الاختبارات القادمة بمشيئة الله. 💪
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    let feedbackTitle = "";
+                    let feedbackMessage = "";
+                    const numericScore = Number(activeScore);
+                    const percentage = (numericScore / 20) * 100;
+
+                    if (percentage >= 75) {
+                        feedbackTitle = "ممتاز! 🌟";
+                        feedbackMessage = "أبدعت وتألقت يا بطل! أداء استثنائي ينم عن فهم عميق. واصل هذا التميز والتألق دائماً! 👏✨";
+                        playSound('applause');
+                    } else if (percentage >= 50) {
+                        feedbackTitle = "أحسنت! 👍";
+                        feedbackMessage = "عمل رائع! واصل الاجتهاد والتركيز وستصل إلى أعلى المستويات. 💪🚀";
+                        playSound('success');
+                    } else { 
+                        feedbackTitle = "خطوة نحو النجاح! 💡";
+                        feedbackMessage = "لا تقلق يا بطل، البدايات دائمًا فرصة للتعلم والتطور. أنت تمتلك القدرة على التحسن في الاختبارات القادمة! 🌟🌱";
+                        playSound('encouraging');
+                    }
+
+                    resultBox.style.display = "block";
+                    resultBox.className = "result-box success";
+                    printBtn.style.display = "flex";
+                    resultBox.innerHTML = `
+                        <h3>تفاصيل النتيجة</h3>
+                        <div class="info-row">
+                            <span>اسم الطالب:</span>
+                            <strong>${student.name}</strong>
+                        </div>
+                        <div class="info-row">
+                            <span>المادة الدراسية:</span>
+                            <strong>الرياضيات</strong>
+                        </div>
+
+                        <div class="periods-grid">
+                            <div class="period-card p1">
+                                <div class="period-title">اختبار الفترة الأولى</div>
+                                <div class="period-score">${formatPeriodScore(p1, 20)}</div>
+                            </div>
+                            <div class="period-card p2">
+                                <div class="period-title">الفترة الثانية <span class="latest-badge">حديثة</span></div>
+                                <div class="period-score">${formatPeriodScore(p2, 20)}</div>
+                            </div>
+                        </div>
+
+                        <div class="grade-badge">
+                            الدرجة المعتمدة (${activeLabel}): ${toArabicNumerals(numericScore)} من ٢٠
+                        </div>
+
+                        <div class="feedback-box">
+                            <strong>${feedbackTitle}</strong><br>
+                            ${feedbackMessage}
+                        </div>
+                    `;
+                    return;
                 }
+
+                let score = student.timssScore;
+                let examName = "اختبارات تيمز الدولية (TIMSS)";
+                let maxScore = 10;
 
                 if (score === null || score === undefined) {
                     resultBox.style.display = "block";
